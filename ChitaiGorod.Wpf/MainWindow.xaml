@@ -1,0 +1,123 @@
+<Window x:Class="ChitaiGorod.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читай-город — Терминал оформления заказов"
+        Height="720" Width="1120" MinHeight="600" MinWidth="920"
+        WindowStartupLocation="CenterScreen" Background="#FFFFFF" FontFamily="Calibri">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с логотипом, счётчиком и авторизацией -->
+        <Border Grid.Row="0" Background="#DAA520" Padding="14,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image x:Name="LogoImage" Height="38" Stretch="Uniform" Margin="0,0,12,0"/>
+                    <TextBlock Text="Читай-город — Каталог книг" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="CounterText" Grid.Column="1" Text="0 из 0" FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserNameText" Text="Гость" FontSize="15" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <Button x:Name="ViewOrderBtn" Content="Просмотр заказа" Visibility="Collapsed"
+                            Margin="0,0,8,0" Click="ViewOrderBtn_Click"/>
+                    <Button x:Name="ManageOrdersBtn" Content="Работа с заказами" Visibility="Collapsed"
+                            Margin="0,0,8,0" Click="ManageOrdersBtn_Click"/>
+                    <Button x:Name="AuthBtn" Content="Войти" Click="AuthBtn_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель фильтрации, поиска и сортировки в реальном времени -->
+        <Border Grid.Row="1" Background="#F9F6EE" BorderBrush="#DAA520" BorderThickness="0,0,0,2" Padding="14,10">
+            <WrapPanel VerticalAlignment="Center">
+                <StackPanel Margin="0,0,14,4">
+                    <TextBlock Text="Поиск по названию:" FontSize="13"/>
+                    <TextBox x:Name="SearchBox" Width="210" Height="28" VerticalContentAlignment="Center"
+                             TextChanged="FilterControl_Changed"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,14,4">
+                    <TextBlock Text="Производитель:" FontSize="13"/>
+                    <ComboBox x:Name="PublisherCombo" Width="190" Height="28"
+                              SelectionChanged="FilterControl_Changed"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,14,4">
+                    <TextBlock Text="Цена от (₽):" FontSize="13"/>
+                    <TextBox x:Name="MinPriceBox" Width="90" Height="28" VerticalContentAlignment="Center"
+                             TextChanged="FilterControl_Changed"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,14,4">
+                    <TextBlock Text="Цена до (₽):" FontSize="13"/>
+                    <TextBox x:Name="MaxPriceBox" Width="90" Height="28" VerticalContentAlignment="Center"
+                             TextChanged="FilterControl_Changed"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,4">
+                    <TextBlock Text="Сортировка:" FontSize="13"/>
+                    <ComboBox x:Name="SortCombo" Width="210" Height="28" SelectionChanged="FilterControl_Changed">
+                        <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                        <ComboBoxItem Content="По цене (возрастание)"/>
+                        <ComboBoxItem Content="По цене (убывание)"/>
+                        <ComboBoxItem Content="По наименованию (А → Я)"/>
+                        <ComboBoxItem Content="По наименованию (Я → А)"/>
+                    </ComboBox>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- Список товаров по макету (п. 4 ТЗ) -->
+        <ListBox x:Name="ProductsList" Grid.Row="2" Margin="12" BorderThickness="0"
+                 HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#DAA520" BorderThickness="1.5" CornerRadius="6" Padding="12" Margin="0,0,0,10" Background="#FFFFFF">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Левая колонка: фото + цена под ним -->
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                <Border BorderBrush="#DDD" BorderThickness="1" Width="105" Height="135">
+                                    <Image Source="{Binding Photo}" Stretch="Uniform"/>
+                                </Border>
+                                <TextBlock Text="{Binding PriceText}" FontSize="13" FontWeight="Bold"
+                                           TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0"/>
+                            </StackPanel>
+
+                            <!-- Центральная колонка: Наименование/Автор, Описание, Категория, Производитель -->
+                            <StackPanel Grid.Column="1" Margin="14,0">
+                                <TextBlock Text="{Binding HeaderText}" FontSize="17" FontWeight="Bold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding DescriptionText}" FontSize="14" Foreground="#444"
+                                           TextWrapping="Wrap" MaxHeight="65" TextTrimming="CharacterEllipsis" Margin="0,6"/>
+                                <TextBlock Text="{Binding CategoryText}" FontSize="14"/>
+                                <TextBlock Text="{Binding PublisherText}" FontSize="14" Margin="0,2,0,0"/>
+                            </StackPanel>
+
+                            <!-- Правая колонка: кнопка Заказать -->
+                            <Button Grid.Column="2" Content="Заказать" VerticalAlignment="Center"
+                                    Click="OrderItemBtn_Click" Tag="{Binding Source}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>

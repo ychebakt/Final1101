@@ -1,0 +1,26 @@
+@page
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>Читай-город — Товар добавлен в заказ</title>
+    <style>
+        body { font-family: Calibri, sans-serif; background: #FFFFFF; padding: 40px; text-align: center; }
+        .box { max-width: 540px; margin: 0 auto; border: 2px solid #DAA520; border-radius: 10px; padding: 28px; }
+        h2 { color: #B8860B; }
+        .btn { display: inline-block; margin-top: 18px; background: #B8860B; color: #FFF; padding: 10px 24px; text-decoration: none; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Товар добавлен в заказ!</h2>
+        <p>Книга: <strong>@Request.Query["title"]</strong></p>
+        <p>Цена: <strong>@Request.Query["price"] ₽</strong></p>
+        @if (Request.Query["orderId"] != "0")
+        {
+            <p>Номер заказа: <strong>№@Request.Query["orderId"]</strong> | Код получения: <strong>@Request.Query["code"]</strong></p>
+        }
+        <a class="btn" href="/">Вернуться в каталог</a>
+    </div>
+</body>
+</html>

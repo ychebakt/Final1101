@@ -1,0 +1,42 @@
+<Window x:Class="ChitaiGorod.Wpf.Views.ManageOrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читай-город — Управление заказами" Height="560" Width="900"
+        MinHeight="460" MinWidth="760" WindowStartupLocation="CenterOwner" Background="#FFFFFF" FontFamily="Calibri">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Работа с заказами (Менеджер / Администратор)"
+                   FontSize="20" FontWeight="Bold" Foreground="#B8860B" Margin="0,0,0,12"/>
+
+        <DataGrid x:Name="OrdersGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="OrdersGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа" Binding="{Binding Id}" Width="80"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                <DataGridTextColumn Header="Дата доставки" Binding="{Binding DeliveryDate, StringFormat=dd.MM.yyyy}" Width="115"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status.Title}" Width="130"/>
+                <DataGridTextColumn Header="ФИО клиента" Binding="{Binding User.FullName}" Width="*"/>
+                <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="70"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Background="#F9F6EE" BorderBrush="#DAA520" BorderThickness="1.5"
+                CornerRadius="6" Padding="12" Margin="0,12,0,0">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock x:Name="SelectedOrderLabel" Text="Выберите заказ в таблице" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <TextBlock Text="Статус заказа:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="StatusCombo" Width="160" DisplayMemberPath="Title" SelectedValuePath="Id" Margin="0,0,16,0"/>
+                <TextBlock Text="Дата доставки:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <DatePicker x:Name="DeliveryPicker" Width="140" Margin="0,0,16,0"/>
+                <Button Content="Сохранить изменения" Click="SaveOrderBtn_Click"/>
+                <Button Content="Назад" Background="#888" Margin="10,0,0,0" Click="CloseBtn_Click"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>

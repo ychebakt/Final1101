@@ -1,0 +1,44 @@
+<Window x:Class="ChitaiGorod.Wpf.Views.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читай-город — Оформление текущего заказа" Height="540" Width="760"
+        MinHeight="450" MinWidth="650" WindowStartupLocation="CenterOwner" Background="#FFFFFF" FontFamily="Calibri">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock x:Name="OrderHeaderText" Text="Текущий заказ" FontSize="20" FontWeight="Bold" Foreground="#B8860B"/>
+            <TextBlock x:Name="ClientInfoText" FontSize="15" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ItemsGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+                  CellEditEnding="ItemsGrid_CellEditEnding">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Product.Article}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Product.Title}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Product.Author}" IsReadOnly="True" Width="150"/>
+                <DataGridTextColumn Header="Цена (со скидкой)" Binding="{Binding Product.FinalPrice, StringFormat=0.00}" IsReadOnly="True" Width="120"/>
+                <DataGridTextColumn Header="Кол-во (0 - удалить)" Binding="{Binding Count, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+                <DataGridTemplateColumn Header="Удалить" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="✖" Padding="6,2" Click="RemoveRowBtn_Click" Tag="{Binding}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" Margin="0,14,0,0">
+            <TextBlock x:Name="TotalSumText" Text="Итого: 0.00 ₽" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Назад" Background="#888" Margin="0,0,10,0" Click="CloseBtn_Click"/>
+                <Button x:Name="SubmitOrderBtn" Content="Оформить заказ" Click="SubmitOrderBtn_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

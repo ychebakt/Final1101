@@ -1,0 +1,60 @@
+@page
+@model IndexModel
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>Читай-город — Каталог книг</title>
+    <style>
+        body { font-family: Calibri, sans-serif; background: #FFFFFF; margin: 0; padding: 20px; color: #222; }
+        .header { background: #DAA520; padding: 14px 24px; border-radius: 8px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 24px; color: #111; }
+        .card { border: 2px solid #DAA520; border-radius: 8px; padding: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; }
+        .info { max-width: 78%; }
+        .author { font-size: 15px; color: #555; }
+        .title { font-size: 19px; font-weight: bold; margin: 4px 0; }
+        .desc { font-size: 14px; color: #444; margin-bottom: 6px; }
+        .price-block { font-size: 16px; font-weight: bold; }
+        .old-price { text-decoration: line-through; color: #888; margin-right: 8px; }
+        .new-price { color: #B8860B; font-size: 18px; }
+        .badge { background: #DAA520; color: #111; padding: 2px 8px; border-radius: 4px; font-size: 13px; margin-left: 8px; }
+        .btn-order { background: #B8860B; color: #FFFFFF; border: none; padding: 10px 22px; font-family: Calibri, sans-serif; font-size: 16px; border-radius: 6px; cursor: pointer; }
+        .btn-order:disabled { background: #CCC; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Читай-город — Терминал просмотра книг</h1>
+    </div>
+
+    @foreach (var item in Model.Products)
+    {
+        <div class="card">
+            <div class="info">
+                <div class="author">@item.Author</div>
+                <div class="title">@item.Title</div>
+                <div class="desc">@(string.IsNullOrWhiteSpace(item.Description) ? "Описание отсутствует" : item.Description)</div>
+                <div class="price-block">
+                    Цена:
+                    @if (item.HasDiscount)
+                    {
+                        <span class="old-price">@item.Price.ToString("0.00") ₽</span>
+                        <span class="new-price">@item.FinalPrice.ToString("0.00") ₽</span>
+                        <span class="badge">Скидка @item.Discount%</span>
+                    }
+                    else
+                    {
+                        <span>@item.Price.ToString("0.00") ₽</span>
+                    }
+                </div>
+            </div>
+            <form method="post" asp-page-handler="Order">
+                <input type="hidden" name="article" value="@item.Article" />
+                <input type="hidden" name="title" value="@item.Title" />
+                <input type="hidden" name="finalPrice" value="@item.FinalPrice" />
+                <button type="submit" class="btn-order" @(item.Quantity <= 0 ? "disabled" : "")>Заказать</button>
+            </form>
+        </div>
+    }
+</body>
+</html>
